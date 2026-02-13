@@ -1,143 +1,152 @@
-
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Will You Be My Valentine? 💖</title>
+<title>Cherry 🍒 Will You Be My Valentine?</title>
 
 <style>
-    body {
-        margin: 0;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-        font-family: 'Comic Sans MS', cursive, sans-serif;
-        overflow: hidden;
-        text-align: center;
-    }
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
 
-    .container {
-        background: white;
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        position: relative;
-    }
+.container {
+    position: relative;
+}
 
-    h1 {
-        font-size: 2rem;
-        color: #ff4d6d;
-    }
+h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
 
-    .buttons {
-        margin-top: 20px;
-        position: relative;
-    }
+.buttons {
+    margin-top: 30px;
+    position: relative;
+}
 
-    button {
-        padding: 10px 20px;
-        font-size: 1rem;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-        margin: 10px;
-        transition: all 0.3s ease;
-    }
+button {
+    padding: 15px 35px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
 
-    #yesBtn {
-        background-color: #ff4d6d;
-        color: white;
-    }
+#yesBtn {
+    background: #ff007f;
+    color: white;
+    box-shadow: 0 5px 20px rgba(255,0,127,0.5);
+}
 
-    #yesBtn:hover {
-        transform: scale(1.1);
-    }
+#yesBtn:hover {
+    transform: scale(1.1);
+}
 
-    #noBtn {
-        background-color: #ccc;
-        position: absolute;
-    }
+#noBtn {
+    background: #444;
+    color: white;
+    position: absolute;
+    left: 150px;
+}
 
-    .hearts {
-        position: absolute;
-        font-size: 2rem;
-        animation: float 3s infinite ease-in-out;
-    }
+.floating-heart {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 4s linear infinite;
+}
 
-    @keyframes float {
-        0% { transform: translateY(0); }
-        50% { transform: translateY(-20px); }
-        100% { transform: translateY(0); }
-    }
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
 </style>
 </head>
 
 <body>
 
 <div class="container">
-    <h1>Will you be my Valentine? 💘</h1>
+    <h1>Cherry 🍒<br>Will you be my Valentine? 💖</h1>
 
     <div class="buttons">
-        <button id="yesBtn">Yes 💖</button>
+        <button id="yesBtn">YES 💘</button>
         <button id="noBtn">No 🙈</button>
     </div>
 </div>
 
 <script>
-    const noBtn = document.getElementById("noBtn");
-    const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
 
-    const noTexts = [
-        "Are you sure? 🥺",
-        "Really sure? 😢",
-        "I’ll be good 😭",
-        "Pretty please? 💗",
-        "Don’t break my heart 💔",
-        "Last chance 😔",
-        "Okay fine… click yes 😌"
-    ];
+const noTexts = [
+    "Are you sure? 🥺",
+    "Cherry please 😭",
+    "I'll bring you chocolates 🍫",
+    "I’ll write poems for you ✍️",
+    "I’ll watch your fav shows 😌",
+    "Pretty please? 💗",
+    "Okay fine… but think again 🥹"
+];
 
-    let index = 0;
+let clickCount = 0;
 
-    noBtn.addEventListener("click", () => {
-        // Change text
-        noBtn.innerText = noTexts[index % noTexts.length];
-        index++;
+// Move NO button randomly inside viewport
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
 
-        // Move button randomly
-        const x = Math.random() * (window.innerWidth - 100);
-        const y = Math.random() * (window.innerHeight - 50);
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
 
-        noBtn.style.left = x + "px";
-        noBtn.style.top = y + "px";
-    });
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
 
-    yesBtn.addEventListener("click", () => {
-        document.body.innerHTML = `
-            <div style="text-align:center;">
-                <h1 style="color:#ff4d6d;">YAYYYYY!!! 💖💖💖</h1>
-                <h2>You just made me the happiest person 🥰</h2>
-                <p>Forever Valentine confirmed 💘</p>
-            </div>
-        `;
-        createHearts();
-    });
+noBtn.addEventListener("click", () => {
+    noBtn.innerText = noTexts[clickCount % noTexts.length];
+    clickCount++;
 
-    function createHearts() {
-        for (let i = 0; i < 20; i++) {
-            const heart = document.createElement("div");
-            heart.innerHTML = "💖";
-            heart.classList.add("hearts");
-            heart.style.left = Math.random() * window.innerWidth + "px";
-            heart.style.top = Math.random() * window.innerHeight + "px";
-            document.body.appendChild(heart);
-        }
-    }
+    // Yes button grows bigger
+    yesBtn.style.transform = `scale(${1 + clickCount * 0.2})`;
+
+    moveButton();
+});
+
+// Also dodge cursor for extra drama
+noBtn.addEventListener("mouseover", moveButton);
+
+yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+        <div style="text-align:center;">
+            <h1 style="font-size:3rem;">CHERRY SAID YESSSS!!! 🍒💖</h1>
+            <h2>You just made me the happiest person alive 🥹</h2>
+            <p>Officially my forever Valentine 💘</p>
+        </div>
+    `;
+    createHearts();
+});
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.classList.add("floating-heart");
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 4000);
+    }, 300);
+}
 </script>
 
 </body>
